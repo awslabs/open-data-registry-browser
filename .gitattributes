@@ -1,0 +1,3 @@
+_scripts/copy-data.sh text eol=lf
+*.hbs text eol=lf
+tests/test-data-compare/** text eol=lf

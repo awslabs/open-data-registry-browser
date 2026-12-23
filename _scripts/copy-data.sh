@@ -27,7 +27,8 @@ do
     else
       dir="$DATA_DIR/$(cut -d ':' -f2 <<<$repo | tr "/" "-" | cut -d "." -f1)"
     fi
-    git clone $repo $dir
+    # Keep the metadata script on LF even when Git normally checks out CRLF.
+    git -c core.autocrlf=input clone "$repo" "$dir"
     cd $dir
     bash _scripts/add_metadata.sh
     cd ../..

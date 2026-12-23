@@ -31,12 +31,13 @@ describe('Handlebars helpers', () => {
 });
 
 describe('Site build', () => {
-  beforeAll((done) => {
-    const process = cp.fork('./node_modules/gulp-cli/bin/gulp.js');
-    process.on('exit', () => {
-      return done();
+  beforeAll(() => {
+    cp.execSync('npm run build', {
+      env: { ...process.env, NODE_ENV: 'test', BASE_URL: 'https://registry.opendata.aws' },
+      stdio: 'inherit',
+      timeout: 20000
     });
-  }, 20000);
+  });
 
   test('Test build artifacts against known good copies', () => {
     expect(fs.readFileSync('./dist/datasets.yaml')).toEqual(fs.readFileSync('./tests/test-data-compare/datasets.yaml'));

@@ -20,6 +20,11 @@ You can add logos to the `src/img/logos` directory for use in the **detail** and
 - `/providers.html` - A simple listing of logos of data providers.
 
 ## Building
+
+On Windows, install Git for Windows and use Git Bash for the commands below.
+If you use Command Prompt, make sure `bash` and `git` are on your PATH before
+running `npm run copy-data`. The data repositories also use Bash for metadata scripts.
+
 1. Get this repository and the related data files with `git clone git@github.com:awslabs/open-data-registry-browser.git`.
 1. `npm run copy-data` to copy data repositories locally, see note about using multiple repositories below.
 1. `npm install` to install required Node.js modules.
