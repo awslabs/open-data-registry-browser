@@ -14,6 +14,7 @@
 'use strict';
 
 var gulp = require('gulp');
+const serviceDatasets = require('./_scripts/service-datasets');
 var connect = require('gulp-connect');
 var yaml = require('gulp-yaml');
 var jsyaml = require('yaml');
@@ -978,39 +979,13 @@ function htmlTagUsage (cb) {
 
 // Compile service usage examples pages and move to dist
 function htmlServiceUsage (cb) {
-  const datasets = _.cloneDeep(getDatasets());
-
-  // Build up list of unique services
+  const datasets = getDatasets();
   const services = getUniqueServices(datasets);
 
-  // Loop over each service and build the page
   services.forEach((s) => {
-    // Filter out datasets without a tutorial with a matching service
-    let filteredDatasets = datasets.filter((d) => {
-      if (!d.DataAtWork) { return false; }
-      if (!d.DataAtWork.Tutorials) { return false; }
-      let containsService = false;
-      d.DataAtWork.Tutorials.forEach((t) => {
-        if (!t.Services) { return; }
-        containsService = t.Services.includes(s);
-      });
-      return containsService;
-    });
-
-    // Pass along only the service relevant tutorials with the dataset
-    filteredDatasets.forEach((d) => {
-      if (!d.DataAtWork) { return; }
-      d.DataAtWork.Publications = null;
-      d.DataAtWork.Tools = null;
-      d.DataAtWork.Tutorials = d.DataAtWork.Tutorials.filter((t) => {
-        if (!t.Services) { return false; }
-        return t.Services.includes(s);
-      });
-    });
-
     // HBS templating
     var templateData = {
-      datasets: filteredDatasets,
+      datasets: serviceDatasets(datasets, s),
       isHome: false,
       service: s
     };
